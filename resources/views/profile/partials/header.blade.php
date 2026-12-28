@@ -8,59 +8,36 @@
         
         <div class="hidden md:flex space-x-8 text-nvmd-muted">
             @auth
-                <a href="{{ url('/#services') }}" class="group inline-flex items-center font-bold tracking-wider hover:text-nvmd-black transition-colors duration-250 gap-1">
-                    <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">01 // layanan</span>
-                    <span class="group-hover:translate-x-1.5 transition-transform">]</span>
-                </a>
-                
-                <a href="{{ url('/#workflow') }}" class="group inline-flex items-center font-bold tracking-wider hover:text-nvmd-black transition-colors duration-250 gap-1">
-                    <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">02 // alur_kerja</span>
-                    <span class="group-hover:translate-x-1.5 transition-transform">]</span>
-                </a>
-
                 <a href="{{ Request::getBaseUrl() }}/portfolio" class="group inline-flex items-center font-bold tracking-wider transition-colors duration-250 gap-1 {{ request()->is('*/portfolio') || request()->is('portfolio') ? 'text-nvmd-black' : 'hover:text-nvmd-black' }}">
                     <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">03 // portfolio</span>
+                    <span class="group-hover:scale-105 transition-transform">portfolio</span>
                     <span class="group-hover:translate-x-1.5 transition-transform">]</span>
                 </a>
 
                 <a href="{{ url('/dashboard') }}" class="group inline-flex items-center font-bold tracking-wider transition-colors duration-250 gap-1 {{ request()->is('dashboard') ? 'text-nvmd-black' : 'hover:text-nvmd-black' }}">
                     <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">04 // dashboard</span>
+                    <span class="group-hover:scale-105 transition-transform">dashboard</span>
                     <span class="group-hover:translate-x-1.5 transition-transform">]</span>
                 </a>
                 
                 <a href="{{ url('/orders/create') }}" class="group inline-flex items-center font-bold tracking-wider transition-colors duration-250 gap-1 {{ request()->is('orders/create') ? 'text-nvmd-black' : 'hover:text-nvmd-black' }}">
                     <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">05 // booking_project</span>
+                    <span class="group-hover:scale-105 transition-transform">booking_project</span>
                     <span class="group-hover:translate-x-1.5 transition-transform">]</span>
                 </a>
 
                 @if(auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="group inline-flex items-center font-bold tracking-wider text-nvmd-red transition-colors duration-250 gap-1 {{ request()->is('admin/*') ? 'opacity-100' : 'hover:opacity-85' }}">
                         <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                        <span class="group-hover:scale-105 transition-transform">06 // admin_panel</span>
+                        <span class="group-hover:scale-105 transition-transform">admin_panel</span>
                         <span class="group-hover:translate-x-1.5 transition-transform">]</span>
                     </a>
                 @endif
             @else
-                <a href="{{ url('/#services') }}" class="group inline-flex items-center font-bold tracking-wider hover:text-nvmd-black transition-colors duration-250 gap-1">
-                    <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">01 // layanan</span>
-                    <span class="group-hover:translate-x-1.5 transition-transform">]</span>
-                </a>
-                
-                <a href="{{ url('/#workflow') }}" class="group inline-flex items-center font-bold tracking-wider hover:text-nvmd-black transition-colors duration-250 gap-1">
-                    <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">02 // alur_kerja</span>
-                    <span class="group-hover:translate-x-1.5 transition-transform">]</span>
-                </a>
 
                 <a href="{{ Request::getBaseUrl() }}/portfolio" class="group inline-flex items-center font-bold tracking-wider transition-colors duration-250 gap-1 {{ request()->is('*/portfolio') || request()->is('portfolio') ? 'text-nvmd-black' : 'hover:text-nvmd-black' }}">
                     <span class="group-hover:-translate-x-1.5 transition-transform">[</span>
-                    <span class="group-hover:scale-105 transition-transform">03 // portfolio</span>
+                    <span class="group-hover:scale-105 transition-transform">portfolio</span>
                     <span class="group-hover:translate-x-1.5 transition-transform">]</span>
                 </a>
             @endauth
