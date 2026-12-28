@@ -2,29 +2,21 @@
 
 @plugin "@tailwindcss/forms";
 
-/* ==========================================================
-   PUSAT UTAMA WARNA KUSTOM LU (GANTI DI SINI UNTUK MENGUBAH GLOBAL)
-   ========================================================== */
 :root {
     --bg-utama: #ffffff;
-    /* Latar belakang utama kertas majalah */
     --teks-utama: #0f172a;
-    /* Warna teks hitam pekat/slate-900 */
     --aksen-merah: #ec4e45;
-    /* Warna box merah karang khas poster lu */
     --teks-pudar: #64748b;
-    /* Warna teks abu-abu pendukung (slate-500) */
     --garis-tepi: #0f172a;
-    /* Warna garis grid pembatas kotak */
+
 }
 
-/* MENDAFTARKAN VARIABEL KE DALAM SISTEM UTILITAS TAILWIND v4 */
 @theme {
     --font-heading: sans-serif;
     --font-body: sans-serif;
     --font-tech: monospace;
+    --font-helvetica :'Helvetica Now Display', sans-serif;
 
-    /* Mendaftarkan warna agar bisa dibaca class Tailwind (contoh: bg-nvmd-red, text-nvmd-black) */
     --color-nvmd-bg: var(--bg-utama);
     --color-nvmd-black: var(--teks-utama);
     --color-nvmd-red: var(--aksen-merah);
@@ -32,12 +24,13 @@
     --color-nvmd-line: var(--garis-tepi);
 
     --animate-star-pulse: starTwinkle 2s ease-in-out infinite;
+    --animate-bubble-1: bubbleFloat1 4.5s ease-in-out infinite;
+    --animate-bubble-2: bubbleFloat2 5.2s ease-in-out infinite;
+    --animate-bubble-3: bubbleFloat3 4.8s ease-in-out infinite;
 }
 
-/* UTILITAS KUSTOM & ANIMASI */
 @layer utilities {
 
-    /* Saat teks diblok/dihighlight: background merah cerah, tulisan jadi putih solid */
     ::selection {
         background-color: var(--aksen-merah);
         color: #ffffff;
@@ -46,29 +39,24 @@
 
 
 
-    /* 1. KELAS UNTUK HOVER & CLICK DI TOMBOL DENGAN SHADOW HITAM */
     .nvmd-btn-interactive-black {
-        /* Setel transisi agar pergerakan mulus & responsif */
+
         transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 
-        /* Kondisi default menggunakan shadow hitam kustom lu */
         box-shadow: 4px 4px 0px 0px var(--teks-utama);
     }
 
-    /* Efek saat mouse mendekat/Hover (Tombol naik sedikit, shadow membesar) */
     .nvmd-btn-interactive-black:hover {
         transform: translate(-2px, -2px);
         box-shadow: 6px 6px 0px 0px var(--teks-utama);
     }
 
-    /* REQUEST LU: Efek saat DIPENCET/Klik/Active (Tombol tertekan ke bawah, shadow menipis seperti di video) */
     .nvmd-btn-interactive-black:active {
         transform: translate(2px, 2px);
         box-shadow: 2px 2px 0px 0px var(--teks-utama);
     }
 
 
-    /* 2. KELAS UNTUK HOVER & CLICK DI TOMBOL DENGAN SHADOW MERAH */
     .nvmd-btn-interactive-red {
         transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
         box-shadow: 4px 4px 0px 0px var(--aksen-merah);
@@ -86,7 +74,6 @@
 
 
 
-    /* Bayangan Kotak Tegas Khas Poster Majalah Jepang */
     .nvmd-shadow-black {
         box-shadow: 4px 4px 0px 0px var(--teks-utama);
     }
@@ -95,7 +82,6 @@
         box-shadow: 4px 4px 0px 0px var(--aksen-merah);
     }
 
-    /* Keyframes Animasi Bintang After Effects Lu */
     @keyframes starTwinkle {
 
         0%,
@@ -110,16 +96,13 @@
         }
     }
 
-    /* ─── PORTFOLIO SCROLL — smooth + snap ─── */
     .portfolio-scroll-container {
         -ms-overflow-style: none;
         scrollbar-width: none;
         scroll-behavior: smooth;
-        /* proximity: snap hanya ketika sudah dekat — tidak terlalu jarring */
         scroll-snap-type: x proximity;
     }
 
-    /* setiap card snap ke posisi awal card */
     .portfolio-card {
         scroll-snap-align: start;
         scroll-snap-stop: normal;
@@ -129,7 +112,6 @@
         display: none;
     }
 
-    /* ─── LOGO HOME BUTTON — outer glow mengikuti shape PNG ─── */
     .logo-home-btn {
         display: inline-flex;
         align-items: center;
@@ -142,7 +124,6 @@
     }
 
     .logo-home-btn:hover .logo-icon {
-        /* drop-shadow mengikuti shape PNG, bukan kotak — multi-layer untuk efek glow berlapis */
         filter:
             drop-shadow(0 0 4px rgba(255, 110, 180, 0.9)) drop-shadow(0 0 12px rgba(236, 72, 153, 0.7)) drop-shadow(0 0 28px rgba(192, 132, 252, 0.5)) drop-shadow(0 0 50px rgba(139, 92, 246, 0.3));
         transform: scale(1.12);
@@ -153,25 +134,66 @@
         filter: drop-shadow(0 0 6px rgba(255, 110, 180, 0.6));
     }
 
-    /* ─── PORTFOLIO CARDS — snap + hover scale ─── */
     .portfolio-card {
         scroll-snap-align: start;
         scroll-snap-stop: normal;
         transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Semua card mengecil saat area di-hover */
+
     #portfolioCards:hover .portfolio-card {
         transform: scale(0.88);
         opacity: 0.6;
     }
 
-    /* Card yang aktif di-hover kembali besar */
     #portfolioCards:hover .portfolio-card:hover {
         transform: scale(1.04);
         opacity: 1;
         z-index: 10;
         box-shadow: 8px 8px 0px 0px var(--aksen-merah);
         border-color: var(--aksen-merah);
+    }
+}
+
+/* ANIMASI FLOATING BUBBLE (TAILWIND v4 KEYFRAMES) */
+@keyframes bubbleFloat1 {
+    0%, 100% {
+        transform: translate(0px, 0px);
+    }
+    25% {
+        transform: translate(3px, -5px);
+    }
+    50% {
+        transform: translate(-2px, -8px);
+    }
+    75% {
+        transform: translate(-4px, -3px);
+    }
+}
+
+@keyframes bubbleFloat2 {
+    0%, 100% {
+        transform: translate(0px, 0px);
+    }
+    25% {
+        transform: translate(-4px, -4px);
+    }
+    50% {
+        transform: translate(3px, -7px);
+    }
+    75% {
+        transform: translate(2px, -2px);
+    }
+}
+
+@keyframes bubbleFloat3 {
+    0%, 100% {
+        transform: translate(0px, 0px);
+    }
+    33% {
+        transform: translate(4px, -6px);
+    }
+    66% {
+        transform: translate(-3px, -4px);
     }
 }

@@ -42,7 +42,7 @@
                         </div>
 
                         <div class="font-tech text-[10px] flex justify-between tracking-wider opacity-90">
-                            <span>[ SYSTEM: ONLINE - PORT: 3306 ]</span>
+                            <span>///</span>
                             <span>EST. 2026 // nevermind.</span>
                         </div>
                     </div>
@@ -69,7 +69,6 @@
                                 <span>[ TOTAL KARYA: <strong class="text-nvmd-black">10</strong> ]</span>
                                 <span class="ml-4">[ FORMAT: <strong class="text-nvmd-black">VIDEO_EDIT</strong> ]</span>
                             </div>
-                            <div class="font-tech text-[10px] text-nvmd-muted tracking-widest animate-pulse">▶ SCROLL UNTUK JELAJAH</div>
                         </div>
                     </div>
                 </div>
@@ -409,7 +408,6 @@
                 </div>
 
                 <div class="mt-6 flex items-center gap-4 group/scrollwrapper" id="portfolioScrollbarWrapper">
-                    <span class="font-tech text-[9px] text-nvmd-muted tracking-widest shrink-0 select-none">← SCROLL →</span>
 
                     <div class="relative flex-1 h-[8px] group-hover/scrollwrapper:h-[12px] border-2 border-nvmd-line bg-white overflow-hidden cursor-pointer transition-all duration-200 hover:bg-slate-50" id="scrollbarTrack">
                         <div id="scrollbarTrackStripes" class="absolute inset-0 opacity-10"
@@ -430,12 +428,8 @@
                         </div>
                     </div>
 
-                    <span class="font-tech text-[9px] text-nvmd-muted tracking-widest shrink-0 select-none" id="scrollbarPct">00%</span>
+                    <span class="font-helvetica font-bold text-[9px] text-nvmd-muted tracking-widest shrink-0 select-none" id="scrollbarPct">00%</span>
                 </div>
-
-                <p class="mt-2 font-tech text-[10px] text-nvmd-muted tracking-wider select-none">
-                    KLIK KARTU UNTUK DETAIL
-                </p>
             </section>
 
             <section id="portfolio-detail"
